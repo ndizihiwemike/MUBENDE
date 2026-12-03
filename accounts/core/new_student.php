@@ -9,6 +9,9 @@ $reg_no = $_POST['regno'];
 $fname = ucfirst($_POST['fname']);
 $mname = ucfirst($_POST['mname']);
 $lname = ucfirst($_POST['lname']);
+$parent_name = trim($_POST['parent_name'] ?? '');
+$home_area = trim($_POST['home_area'] ?? '');
+$parent_phone = trim($_POST['parent_phone'] ?? '');
 $email = $_POST['email'];
 $gender = $_POST['gender'];
 $class = $_POST['class'];
@@ -56,8 +59,8 @@ $img = 'DEFAULT';
 
 }
 
-$stmt = $conn->prepare("INSERT INTO tbl_students (student_id, fname, mname, lname, gender, email, class, password, display_image) VALUES (?,?,?,?,?,?,?,?,?)");
-$stmt->execute([$reg_no, $fname, $mname, $lname, $gender, $email, $class, $pass, $img]);
+$stmt = $conn->prepare("INSERT INTO tbl_students (student_id, fname, mname, lname, gender, email, class, password, display_image, parent_name, home_area, parent_phone) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)");
+$stmt->execute([$reg_no, $fname, $mname, $lname, $gender, $email, $class, $pass, $img, $parent_name, $home_area, $parent_phone]);
 
 $_SESSION['reply'] = array (array("success",'Student registered successfully'));
 header("location:../register_students");

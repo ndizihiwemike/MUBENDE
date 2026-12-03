@@ -94,6 +94,18 @@ if ($res == "1" && $level == "0") {}else{header("location:../");}
 <input name="lname" required class="form-control" type="text" onkeypress="return lettersOnly(event)" placeholder="Enter last name">
 </div>
 <div class="mb-2">
+<label class="form-label">Parent/Guardian Name</label>
+<input name="parent_name" required class="form-control" type="text" placeholder="Enter parent/guardian name">
+</div>
+<div class="mb-2">
+<label class="form-label">Home Area (Village/Location)</label>
+<input name="home_area" required class="form-control" type="text" placeholder="Enter home area">
+</div>
+<div class="mb-2">
+<label class="form-label">Parent/Guardian Phone</label>
+<input name="parent_phone" required class="form-control" type="tel" placeholder="Enter parent/guardian phone">
+</div>
+<div class="mb-2">
 <label class="form-label">Gender</label>
 <select class="form-control" name="gender" required>
 <option selected disabled value="">Select gender</option>

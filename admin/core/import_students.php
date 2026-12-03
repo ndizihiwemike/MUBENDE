@@ -26,13 +26,16 @@ $mname = ucfirst($r[2]);
 $lname = ucfirst($r[3]);
 $email = $r[5];
 $gender = $r[4];
+$parent_name = trim($r[7] ?? '');
+$home_area = trim($r[8] ?? '');
+$parent_phone = trim($r[9] ?? '');
 $class = $_POST['class'];
 $role = '3';
 $pass = password_hash($r[6], PASSWORD_DEFAULT);
 $status = '1';
 $img = 'DEFAULT';
 
-$stmt = $conn->prepare("SELECT id, email FROM tbl_staff WHERE email = ? OR id = ? UNION SELECT id, email FROM tbl_students WHERE email = ? OR id = ?");
+$stmt = $conn->prepare("SELECT id AS identifier, email FROM tbl_staff WHERE email = ? OR id = ? UNION SELECT student_id AS identifier, email FROM tbl_students WHERE email = ? OR student_id = ?");
 $stmt->execute([$email, $reg_no, $email, $reg_no]);
 $result = $stmt->fetchAll();
 
@@ -45,8 +48,8 @@ if (preg_match('~[0-9]+~', $fname) OR preg_match('~[0-9]+~', $mname) OR preg_mat
 
 }else{
 
-$stmt = $conn->prepare("INSERT INTO tbl_students (id, fname, mname, lname, gender, email, class, password, display_image) VALUES (?,?,?,?,?,?,?,?,?)");
-$stmt->execute([$reg_no, $fname, $mname, $lname, $gender, $email, $class, $pass, $img]);
+$stmt = $conn->prepare("INSERT INTO tbl_students (student_id, fname, mname, lname, gender, email, class, password, display_image, parent_name, home_area, parent_phone) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)");
+$stmt->execute([$reg_no, $fname, $mname, $lname, $gender, $email, $class, $pass, $img, $parent_name, $home_area, $parent_phone]);
 
 }
 

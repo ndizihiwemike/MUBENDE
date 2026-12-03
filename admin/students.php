@@ -85,15 +85,13 @@ $matches = implode(',', $matches);
 <table class="table table-hover table-bordered" id="srmsTable">
 <thead>
 <tr>
-<th></th>
 <th>Registration Number</th>
-<th>Firstname</th>
-<th>Middlename</th>
-<th>Lastname</th>
-<th>Gender</th>
-<th>Email</th>
+<th>Student Name</th>
+<th>Parent/Guardian Name</th>
+<th>Home Area</th>
+<th>Parent/Guardian Phone</th>
 <th>Class</th>
-<th></th>
+<th>Actions</th>
 </tr>
 </thead>
 <tbody>
@@ -112,48 +110,37 @@ foreach ($classes as $value) {
 $empty_classes[$value[0]] = $value[1];
 }
 
-$stmt = $conn->prepare("SELECT * FROM tbl_students WHERE class IN ($matches)");
+$stmt = $conn->prepare("SELECT student_id, fname, mname, lname, gender, email, class, display_image, parent_name, home_area, parent_phone FROM tbl_students WHERE class IN ($matches)");
 $stmt->execute($students);
-$result = $stmt->fetchAll();
+$result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 foreach($result as $row)
 {
-// Column map (SELECT *):
-// 0=id, 1=student_id, 2=fname, 3=mname, 4=lname,
-// 5=gender, 6=email, 7=class, 8=password,
-// 9=display_image, 10=level, 11=status
+$studentName = trim($row['fname'].' '.$row['mname'].' '.$row['lname']);
 ?>
 <tr>
-<td width="10">
-<?php
-if ($row[9] == "DEFAULT") {
-?><img src="images/students/<?php echo $row[5]; ?>.png" class="avatar_img_sm"><?php
-}else{
-?><img src="images/students/<?php echo $row[9]; ?>" class="avatar_img_sm"><?php
-}
-?>
-</td>
-<td><?php echo $row[1]; ?></td>   <!-- student_id -->
-<td><?php echo $row[2]; ?></td>   <!-- fname -->
-<td><?php echo $row[3]; ?></td>   <!-- mname -->
-<td><?php echo $row[4]; ?></td>   <!-- lname -->
-<td><?php echo $row[5]; ?></td>   <!-- gender -->
-<td><?php echo $row[6]; ?></td>   <!-- email -->
-<td><?php echo isset($empty_classes[$row[7]]) ? $empty_classes[$row[7]] : $row[7]; ?></td> <!-- class name -->
+<td><?php echo htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8'); ?></td>
+<td><?php echo htmlspecialchars($studentName, ENT_QUOTES, 'UTF-8'); ?></td>
+<td><?php echo htmlspecialchars($row['parent_name'] ?? '', ENT_QUOTES, 'UTF-8') ?: '&mdash;'; ?></td>
+<td><?php echo htmlspecialchars($row['home_area'] ?? '', ENT_QUOTES, 'UTF-8') ?: '&mdash;'; ?></td>
+<td><?php echo htmlspecialchars($row['parent_phone'] ?? '', ENT_QUOTES, 'UTF-8') ?: '&mdash;'; ?></td>
+<td><?php echo htmlspecialchars($empty_classes[$row['class']] ?? (string)$row['class'], ENT_QUOTES, 'UTF-8'); ?></td>
 
 <td align="center" width="130">
 
-<textarea style="display:none;" id="fname_<?php echo $row[0]; ?>"><?php echo $row[2]; ?></textarea>
-<textarea style="display:none;" id="mname_<?php echo $row[0]; ?>"><?php echo $row[3]; ?></textarea>
-<textarea style="display:none;" id="lname_<?php echo $row[0]; ?>"><?php echo $row[4]; ?></textarea>
-<textarea style="display:none;" id="gender_<?php echo $row[0]; ?>"><?php echo $row[5]; ?></textarea>
-<textarea style="display:none;" id="email_<?php echo $row[0]; ?>"><?php echo $row[6]; ?></textarea>
-<textarea style="display:none;" id="class_<?php echo $row[0]; ?>"><?php echo $row[7]; ?></textarea>
-<textarea style="display:none;" id="img_<?php echo $row[0]; ?>"><?php echo $row[9]; ?></textarea>
-<textarea style="display:none;" id="status_<?php echo $row[0]; ?>"><?php echo $row[11]; ?></textarea>
+<textarea style="display:none;" id="fname_<?php echo htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($row['fname'], ENT_QUOTES, 'UTF-8'); ?></textarea>
+<textarea style="display:none;" id="mname_<?php echo htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($row['mname'], ENT_QUOTES, 'UTF-8'); ?></textarea>
+<textarea style="display:none;" id="lname_<?php echo htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($row['lname'], ENT_QUOTES, 'UTF-8'); ?></textarea>
+<textarea style="display:none;" id="gender_<?php echo htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($row['gender'], ENT_QUOTES, 'UTF-8'); ?></textarea>
+<textarea style="display:none;" id="email_<?php echo htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($row['email'], ENT_QUOTES, 'UTF-8'); ?></textarea>
+<textarea style="display:none;" id="class_<?php echo htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars((string)$row['class'], ENT_QUOTES, 'UTF-8'); ?></textarea>
+<textarea style="display:none;" id="img_<?php echo htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($row['display_image'], ENT_QUOTES, 'UTF-8'); ?></textarea>
+<textarea style="display:none;" id="parent_name_<?php echo htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($row['parent_name'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
+<textarea style="display:none;" id="home_area_<?php echo htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($row['home_area'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
+<textarea style="display:none;" id="parent_phone_<?php echo htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($row['parent_phone'] ?? '', ENT_QUOTES, 'UTF-8'); ?></textarea>
 
-<a onclick="set_student('<?php echo $row[0]; ?>');" class="btn btn-primary btn-sm" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#editModal">Edit</a>
-<a onclick="del('admin/core/drop_student?id=<?php echo $row[0]; ?>&img=<?php echo $row[9]; ?>', 'Delete Student?');" class="btn btn-danger btn-sm" href="javascript:void(0);">Delete</a>
+<a onclick="set_student('<?php echo htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8'); ?>');" class="btn btn-primary btn-sm" href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#editModal">Edit</a>
+<a onclick="del('admin/core/drop_student?id=<?php echo rawurlencode($row['student_id']); ?>&img=<?php echo rawurlencode($row['display_image']); ?>', 'Delete Student?');" class="btn btn-danger btn-sm" href="javascript:void(0);">Delete</a>
 </td>
 </tr>
 <?php
@@ -200,6 +187,19 @@ echo "Connection failed: " . $e->getMessage();
 <option value="Male">Male</option>
 <option value="Female">Female</option>
 </select>
+</div>
+
+<div class="mb-2">
+<label class="form-label">Parent/Guardian Name</label>
+<input id="parent_name" name="parent_name" class="form-control" type="text" placeholder="Enter parent/guardian name">
+</div>
+<div class="mb-2">
+<label class="form-label">Home Area (Village/Location)</label>
+<input id="home_area" name="home_area" class="form-control" type="text" placeholder="Enter home area">
+</div>
+<div class="mb-2">
+<label class="form-label">Parent/Guardian Phone</label>
+<input id="parent_phone" name="parent_phone" class="form-control" type="tel" placeholder="Enter parent/guardian phone">
 </div>
 
 <div class="mb-2">
@@ -265,10 +265,3 @@ echo "Connection failed: " . $e->getMessage();
 <script type="text/javascript">$('#srmsTable').DataTable({"sort" : false});</script>
 <script src="select2/dist/js/select2.full.min.js"></script>
 <?php require_once('const/check-reply.php'); ?>
-<script>
-// Make sure your existing set_student() function uses the correct keys:
-// set_student(id) should read:
-// $('#fname').val($('#fname_' + id).val());
-// $('#mname').val($('#mname_' + id).val());
-// ... etc for gender, email, class, photo, and the hidden id field.
-</script>

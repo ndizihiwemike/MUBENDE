@@ -111,7 +111,8 @@ echo "Connection failed: " . $e->getMessage();
 </div>
 
 <div class="alert alert-info">
-Download excel template from <a download href="templates/import_students.xlsx" class="alert-link">here</a>
+Download excel template from <a download href="templates/import_students.xlsx" class="alert-link">here</a>.
+To import contact details, append Parent/Guardian Name, Home Area, and Parent/Guardian Phone after the password column, in that order.
 </div>
 <div class="">
 <button class="btn btn-primary app_btn" type="submit">Import Students</button>

@@ -91,12 +91,11 @@ $matches = implode(',', $matches);
 <table class="table table-hover table-bordered" id="srmsTable">
 <thead>
 <tr>
-<th></th>
 <th>Registration Number</th>
-<th>Firstname</th>
-<th>Middlename</th>
-<th>Lastname</th>
-<th>Gender</th>
+<th>Student Name</th>
+<th>Parent/Guardian Name</th>
+<th>Home Area</th>
+<th>Parent/Guardian Phone</th>
 <th>Class</th>
 
 </tr>
@@ -119,30 +118,22 @@ $empty_classes[$value[0]] = $value[1];
 }
 
 
-$stmt = $conn->prepare("SELECT * FROM tbl_students WHERE class IN ($matches)");
+$stmt = $conn->prepare("SELECT student_id, fname, mname, lname, class, parent_name, home_area, parent_phone FROM tbl_students WHERE class IN ($matches)");
 $stmt->execute($students);
-$result = $stmt->fetchAll();
+$result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 foreach($result as $row)
 {
+$studentName = trim($row['fname'].' '.$row['mname'].' '.$row['lname']);
 ?>
 
 <tr>
-<td width="10">
-<?php
-if ($row[9] == "DEFAULT") {
-?><img src="images/students/<?php echo $row[4]; ?>.png" class="avatar_img_sm"><?php
-}else{
-?><img src="images/students/<?php echo $row[9]; ?>" class="avatar_img_sm"><?php
-}
-?>
-</td>
-<td><?php echo $row[0]; ?></td>
-<td><?php echo $row[1]; ?></td>
-<td><?php echo $row[2]; ?></td>
-<td><?php echo $row[3]; ?></td>
-<td><?php echo $row[4]; ?></td>
-<td><?php echo $empty_classes[$row[6]]; ?></td>
+<td><?php echo htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8'); ?></td>
+<td><?php echo htmlspecialchars($studentName, ENT_QUOTES, 'UTF-8'); ?></td>
+<td><?php echo htmlspecialchars($row['parent_name'] ?? '', ENT_QUOTES, 'UTF-8') ?: '&mdash;'; ?></td>
+<td><?php echo htmlspecialchars($row['home_area'] ?? '', ENT_QUOTES, 'UTF-8') ?: '&mdash;'; ?></td>
+<td><?php echo htmlspecialchars($row['parent_phone'] ?? '', ENT_QUOTES, 'UTF-8') ?: '&mdash;'; ?></td>
+<td><?php echo htmlspecialchars($empty_classes[$row['class']] ?? (string)$row['class'], ENT_QUOTES, 'UTF-8'); ?></td>
 </tr>
 <?php
 }

@@ -118,8 +118,8 @@ User → Login (index.php) → Authentication (core/auth.php) → Role-Based Das
 - Fields: id, fname, lname, email, password, level, status, registration_number
 
 **3. tbl_students**
-- Student records with enrollment details
-- Fields: student_id, fname, mname, lname, email, class, status, password, registration_date
+- Student records with enrollment and parent/guardian contact details
+- Fields: id, student_id, fname, mname, lname, gender, email, class, password, display_image, parent_name, home_area, parent_phone, level, status
 
 **4. tbl_login_sessions**
 - Tracks all user login sessions
@@ -134,8 +134,62 @@ User → Login (index.php) → Authentication (core/auth.php) → Role-Based Das
 - Fields: id, name, status
 
 **7. tbl_subjects**
-- All available subjects
-- Fields: id, name, code, status
+- Stores the subject catalogue, including level, category, O-Level compulsory status, and notes
+- Fields: id, name, level, category, is_compulsory_o_level, notes
+- Seed the catalogue with:
+
+```sql
+INSERT INTO tbl_subjects (name, level, category, is_compulsory_o_level, notes) VALUES
+-- Core / Languages
+('English Language', 'Both', 'Language', TRUE, 'Compulsory at O-Level'),
+('Literature in English', 'Both', 'Language', FALSE, 'Elective at O-Level'),
+('Kiswahili', 'Both', 'Language', TRUE, 'Compulsory in S1-S2'),
+('Luganda', 'Both', 'Language', FALSE, 'Local language elective'),
+('French', 'Both', 'Language', FALSE, 'Foreign language'),
+('Arabic', 'Both', 'Language', FALSE, 'Foreign language'),
+('German', 'Both', 'Language', FALSE, 'Foreign language'),
+('Chinese', 'Both', 'Language', FALSE, 'Foreign language'),
+('Latin', 'Both', 'Language', FALSE, 'Foreign language'),
+('Uganda Sign Language', 'O-Level', 'Language', FALSE, 'Special needs / elective'),
+
+-- Mathematics
+('Mathematics', 'Both', 'Mathematics', TRUE, 'Compulsory at O-Level'),
+('Subsidiary Mathematics', 'A-Level', 'Mathematics', FALSE, 'Subsidiary subject'),
+
+-- Sciences
+('Physics', 'Both', 'Science', TRUE, 'Compulsory at O-Level'),
+('Chemistry', 'Both', 'Science', TRUE, 'Compulsory at O-Level'),
+('Biology', 'Both', 'Science', TRUE, 'Compulsory at O-Level'),
+('General Science', 'O-Level', 'Science', FALSE, 'For learners with special needs'),
+('Agriculture', 'Both', 'Science / Vocational', FALSE, 'Pre-vocational elective'),
+
+-- Humanities / Social Sciences
+('History and Political Education', 'Both', 'Humanities', TRUE, 'Compulsory at O-Level (History + Political Education)'),
+('Geography', 'Both', 'Humanities', TRUE, 'Compulsory at O-Level'),
+('Economics', 'A-Level', 'Humanities', FALSE, 'Principal subject'),
+('Christian Religious Education (CRE)', 'Both', 'Religious Education', TRUE, 'Compulsory option in S1-S2'),
+('Islamic Religious Education (IRE)', 'Both', 'Religious Education', TRUE, 'Compulsory option in S1-S2'),
+
+-- Business / Entrepreneurship
+('Entrepreneurship', 'Both', 'Business', TRUE, 'Compulsory in S1-S2'),
+
+-- Vocational / Practical / Creative
+('ICT (Information and Communication Technology)', 'Both', 'Vocational', FALSE, 'Elective / Subsidiary available'),
+('Art and Design', 'Both', 'Creative Arts', FALSE, 'Formerly Fine Art'),
+('Performing Arts', 'O-Level', 'Creative Arts', FALSE, 'Includes Music, Dance & Drama'),
+('Technology and Design', 'O-Level', 'Vocational', FALSE, 'Includes Technical Drawing elements'),
+('Nutrition and Food Technology', 'Both', 'Vocational', FALSE, 'Also called Foods and Nutrition'),
+('Clothing and Textiles', 'A-Level', 'Vocational', FALSE, NULL),
+('Physical Education', 'O-Level', 'Physical Education', TRUE, 'Compulsory in S1-S2'),
+('Technical Drawing', 'A-Level', 'Vocational', FALSE, NULL),
+('Wood Work', 'A-Level', 'Vocational', FALSE, NULL),
+('Metal Work', 'A-Level', 'Vocational', FALSE, NULL),
+('Music', 'A-Level', 'Creative Arts', FALSE, NULL),
+
+-- Compulsory at A-Level
+('General Paper', 'A-Level', 'General', FALSE, 'Compulsory for all A-Level students'),
+('Subsidiary ICT', 'A-Level', 'Vocational', FALSE, 'Subsidiary subject');
+```
 
 **8. tbl_subject_combinations**
 - Subject groupings for classes

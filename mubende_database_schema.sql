@@ -44,6 +44,9 @@ CREATE TABLE IF NOT EXISTS tbl_students (
   class INT,
   password VARCHAR(255),
   display_image VARCHAR(255),
+  parent_name VARCHAR(255),
+  home_area VARCHAR(255),
+  parent_phone VARCHAR(50),
   level INT DEFAULT 3,
   status VARCHAR(50) DEFAULT 'active',
   FOREIGN KEY (class) REFERENCES tbl_classes(id) ON DELETE SET NULL
@@ -244,6 +247,9 @@ ON DUPLICATE KEY UPDATE description = VALUES(description), budget_limit = VALUES
 -- Ensure `tbl_students` has `level` and `status` columns (for older existing installs)
 ALTER TABLE tbl_students ADD COLUMN IF NOT EXISTS `level` INT DEFAULT 3;
 ALTER TABLE tbl_students ADD COLUMN IF NOT EXISTS `status` VARCHAR(50) DEFAULT 'active';
+ALTER TABLE tbl_students ADD COLUMN IF NOT EXISTS `parent_name` VARCHAR(255) NULL;
+ALTER TABLE tbl_students ADD COLUMN IF NOT EXISTS `home_area` VARCHAR(255) NULL;
+ALTER TABLE tbl_students ADD COLUMN IF NOT EXISTS `parent_phone` VARCHAR(50) NULL;
 
 INSERT INTO tbl_classes (name)
 SELECT 'Senior 1' FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM tbl_classes WHERE name='Senior 1');

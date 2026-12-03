@@ -370,6 +370,9 @@ document.getElementById('lname').value = document.getElementById('lname_'+id).va
 document.getElementById('gender').value = document.getElementById('gender_'+id).value;
 document.getElementById('class').value = document.getElementById('class_'+id).value;
 document.getElementById('email').value = document.getElementById('email_'+id).value;
+document.getElementById('parent_name').value = document.getElementById('parent_name_'+id).value;
+document.getElementById('home_area').value = document.getElementById('home_area_'+id).value;
+document.getElementById('parent_phone').value = document.getElementById('parent_phone_'+id).value;
 document.getElementById('photo').value = document.getElementById('img_'+id).value;
 document.getElementById('id').value = id;
 

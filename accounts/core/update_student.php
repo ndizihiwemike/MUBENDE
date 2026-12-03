@@ -9,6 +9,9 @@ $reg_no = $_POST['id'];
 $fname = ucfirst($_POST['fname']);
 $mname = ucfirst($_POST['mname']);
 $lname = ucfirst($_POST['lname']);
+$parent_name = trim($_POST['parent_name'] ?? '');
+$home_area = trim($_POST['home_area'] ?? '');
+$parent_phone = trim($_POST['parent_phone'] ?? '');
 $email = $_POST['email'];
 $gender = $_POST['gender'];
 $class = $_POST['class'];
@@ -57,8 +60,8 @@ $img = 'DEFAULT';
 
 }
 
-$stmt = $conn->prepare("UPDATE tbl_students SET fname=?, mname=?, lname=?, gender=?, email=?, class=?, display_image=? WHERE student_id = ?");
-$stmt->execute([$fname, $mname, $lname, $gender, $email, $class, $img, $reg_no]);
+$stmt = $conn->prepare("UPDATE tbl_students SET fname=?, mname=?, lname=?, gender=?, email=?, class=?, display_image=?, parent_name=?, home_area=?, parent_phone=? WHERE student_id = ?");
+$stmt->execute([$fname, $mname, $lname, $gender, $email, $class, $img, $parent_name, $home_area, $parent_phone, $reg_no]);
 
 $_SESSION['reply'] = array (array("success",'Student updated successfully'));
 header("location:../students");
